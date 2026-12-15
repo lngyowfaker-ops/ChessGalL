@@ -337,3 +337,13 @@ jobs:
           for A in "$A64" "$A32"; do
             if unzip -l "$A" | grep -q "libeng_patricia.so"; then echo "Patricia is in $(basename "$A")"; else echo "::error::Patricia is missing from $(basename "$A")"; exit 1; fi
           done
+
+       - name: Upload Android APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChessGalL-APKs
+          path: |
+            ChessHelper-arm64.apk
+            ChessHelper-arm32.apk
+          if-no-files-found: error
+          retention-days: 7
