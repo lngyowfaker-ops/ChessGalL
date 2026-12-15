@@ -337,4 +337,3 @@ jobs:
           for A in "$A64" "$A32"; do
             if unzip -l "$A" | grep -q "libeng_patricia.so"; then echo "Patricia is in $(basename "$A")"; else echo "::error::Patricia is missing from $(basename "$A")"; exit 1; fi
           done
-          if unzip -l "$A64" 
